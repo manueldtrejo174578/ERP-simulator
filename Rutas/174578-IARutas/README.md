@@ -1,4 +1,4 @@
-# Agente de Capacidad y Cuellos de Botella en Rutas (174578)
+# Agente de Desviación de Tiempos Reales vs Estándar en Hojas de Ruta (174578)
 
 Módulo **Rutas** del ERP-simulator (*TechAssembly S.A.*).
 
@@ -11,39 +11,53 @@ Módulo **Rutas** del ERP-simulator (*TechAssembly S.A.*).
 
 ## 1. Problema
 
-Una hoja de ruta indica en qué **centro de trabajo** se hace cada etapa y cuánto tarda
-(`tiempo_preparacion_min`, `tiempo_ejecucion_min`, `dias_espera` en `Rutas/Scheme.sql`).
-Cuando se liberan varias órdenes de producción a la vez, varias rutas compiten por los
-mismos centros. El ERP valida cada ruta por separado, pero **no avisa si un centro queda
-sobrecargado**, ni si una orden cabe en las fechas que se le dieron. El problema aparece
-hasta que la planta se retrasa.
+Cada operación de una hoja de ruta tiene un **tiempo estándar** de preparación y de ejecución
+(`tiempo_preparacion_min` y `tiempo_ejecucion_min` en `Rutas/Scheme.sql`). Con esos tiempos el
+ERP calcula el *Total Run Time* (D2), las fechas de las etapas (B3), la carga de los centros y
+el costo planificado de cada orden.
+
+Los estándares se capturan una vez, al crear la hoja, y **nadie los compara contra lo que la
+planta realmente tarda**. La planta sí reporta los tiempos reales en mensajes ISA-95
+(`OperationsResponse` / `SegmentResponse`, como `172122_gaming_pc_ruta_isa95.json`), pero esa
+información no regresa a la hoja de ruta. Si un estándar está mal, todas las órdenes futuras
+se planean mal: fechas que no se cumplen, capacidad que no existe o capacidad ociosa.
 
 ## 2. Objetivo
 
-Antes de liberar o ejecutar las órdenes, el agente:
+Cerrar el ciclo entre la planta y el maestro de rutas. Con los reportes de un periodo, el agente:
 
-1. Calcula la carga de cada centro de trabajo en el horizonte de planeación.
-2. Detecta el **cuello de botella** y los centros sobrecargados o subutilizados.
-3. Propone un plan: mover etapas a un **centro alterno** con capacidad libre.
-4. Revisa si cada orden cabe en su horizonte (`fecha_inicio` a `fecha_fin`).
-5. Emite **alertas, recomendaciones, aprobaciones y escalamientos** al `JEFE_PRODUCCION`.
+1. Calcula el tiempo real por pieza de cada operación y su desviación contra el estándar.
+2. Separa los reportes anómalos (paros, errores de captura) para que no contaminen el cálculo.
+3. Distingue una **desviación sistemática** (el estándar está mal) de un **proceso inestable**
+   (el método no está estandarizado y cambiar el número no sirve).
+4. Propone una **nueva versión** de la hoja de ruta en `BORRADOR` con los tiempos corregidos,
+   respetando las reglas del módulo: la versión liberada no se modifica (RN-13), las órdenes ya
+   liberadas conservan su ruta (F3) y quien crea no es quien aprueba (RN-12).
+5. Emite alertas, recomendaciones, aprobaciones y escalamientos al `INGENIERO_PROCESOS`,
+   `JEFE_PRODUCCION` o `PLANEADOR` (roles de `Scheme.sql`).
 
-No se repite con los otros agentes de la carpeta: 178920 orquesta la creación, validación y
-liberación de la hoja de ruta, y 182735 implementa las reglas de `Rutas.md` y sus pruebas.
-Este agente trabaja **después**, con varias órdenes a la vez, sobre la capacidad de la planta.
+**Diferencia con los otros agentes de Rutas:** 172122 y 178218 manejan el ciclo de vida y
+versionado de la hoja; 178920 la orquesta con un LLM; 182735 (RutaGuard) vigila el despacho
+de órdenes liberadas; 175329 detecta centros saturados; 184814 programa fechas y costea
+órdenes; 183636 construye el modelo de datos. Todos **usan** los tiempos estándar como dato de
+entrada; este agente es el único que **verifica si esos estándares son correctos** con los
+reportes reales de la planta y propone corregirlos.
 
 ## 3. Arquitectura
 
 ```mermaid
 flowchart LR
-    D[datos_rutas_174578.json<br/>rutas, centros, órdenes] --> K[(Neo4j<br/>Knowledge Graph)]
-    K -->|Cypher: horas por centro| H[Hechos]
-    H --> SE[Sistema experto<br/>reglas R1 a R8]
-    H --> P[Planificador<br/>reasignación a alternos]
-    P --> SE
-    SE --> A[Alertas, recomendaciones,<br/>aprobaciones, escalamientos]
-    A --> K
-    A --> E[evidencias/<br/>reporte .md y .json]
+    I[Reportes ISA-95<br/>SegmentResponse] --> A[Lectura y<br/>aplanado]
+    D[Hojas de ruta, centros,<br/>órdenes] --> K
+    A --> K[(Neo4j<br/>Knowledge Graph)]
+    K -->|Cypher: tiempos por operación| H[Hechos]
+    H --> SE[Sistema experto<br/>R01 a R09]
+    SE --> PL[Planificador<br/>nueva versión de la hoja]
+    SE --> AC[Alertas, recomendaciones,<br/>aprobaciones, escalamientos]
+    PL --> K
+    AC --> K
+    AC --> E[evidencias/<br/>reporte .md y .json]
+    PL --> E
 ```
 
 ### Modelo del grafo
@@ -54,92 +68,108 @@ graph LR
     HR -->|TIENE_OPERACION| O1[Operacion]
     O1 -->|SIGUIENTE| O2[Operacion]
     O1 -->|SE_REALIZA_EN| CT[CentroTrabajo]
-    CT -->|TIENE_ALTERNO| CT2[CentroTrabajo]
-    R[RecomendacionCapacidad] -->|SOBRE| CT
-    R -->|SOBRE| OP
+    R[ReporteEjecucion] -->|REPORTA| O1
+    R -->|DE_ORDEN| OP
+    D[DecisionTiempo] -->|SOBRE| O1
+    PV[PropuestaVersion] -->|VERSION_DE| HR
+    PV -->|CAMBIA| O1
 ```
 
-Los nombres de nodos y propiedades vienen de las tablas `hoja_ruta`, `hoja_ruta_operacion`,
-`centro_trabajo` y `orden_produccion` de `Rutas/Scheme.sql`. Todos los nodos llevan
-`modulo: 'RUTAS_174578'`, así que el agente solo borra y recrea sus propios datos si la base
-de Neo4j se comparte con otros equipos.
+Todos los nodos llevan `modulo: 'RUTAS_TIEMPOS_174578'`; el agente solo borra y recrea sus
+propios datos si la base de Neo4j se comparte con otros equipos.
 
 ## 4. Cálculos
 
-- **Horas que una orden le pide a un centro** = (preparación + ejecución × cantidad) / 60.
-- **Capacidad del centro** = `capacidad_horas_dia` × días hábiles del horizonte.
-- **Utilización** = carga / capacidad × 100.
-- **Tiempo de flujo de una orden** (días hábiles), con transferencia unitaria: la primera
-  pieza recorre todas las etapas y las demás salen al ritmo de la etapa más lenta, más los
-  días de espera. No considera la competencia con otras órdenes; esa la cubre el cálculo de
-  carga.
+- **Ejecución real de un segmento** = (`ActualEndTime` − `ActualStartTime`) − preparación
+  reportada en `SegmentData` `SetupTimeMin`.
+- **Minutos reales por pieza** = ejecución real / piezas producidas (`MaterialProducedActual`).
+- **Factor** = minutos reales por pieza / estándar. Si el factor es mayor que 2 o menor que 0.5,
+  el reporte es **anómalo** y se excluye.
+- Con los reportes válidos: media, mediana, **coeficiente de variación** (desviación estándar /
+  media) y proporción de reportes arriba o abajo del estándar.
+- **Desviación %** = (media real − estándar) / estándar × 100.
+- **Impacto en costo** = (media real − estándar) × piezas / 60 × `costo_hora` del centro.
+- **Cambio de la operación** = cambio de (preparación + ejecución × lote de referencia) al
+  aplicar los tiempos propuestos; define el nivel de aprobación.
 
-## 5. Sistema experto (reglas)
+## 5. Sistema experto
 
-| Regla | Condición (SI) | Acción (ENTONCES) | Responsable |
-|---|---|---|---|
-| R1 | Centro con mayor utilización | Alerta de cuello de botella | — |
-| R2 | Utilización > 100 % | Alerta crítica con horas de exceso | — |
-| R3 | Centro crítico con alterno libre | Recomendar mover la etapa al alterno | — |
-| R4 | Orden reasignada PLANIFICADA / LIBERADA | Aprobación automática / pedir aprobación | Agente / JEFE_PRODUCCION |
-| R5 | Sigue > 100 % después del plan | Escalar: horas extra o reprogramar | JEFE_PRODUCCION |
-| R6 | Utilización entre 85 % y 100 % | Alerta de margen bajo | — |
-| R7 | Utilización < 40 % | Recomendar adelantar órdenes | — |
-| R8 | Tiempo de flujo > días disponibles | Escalar y sugerir nueva `fecha_fin` | JEFE_PRODUCCION |
+Encadenamiento hacia adelante: en cada ciclo se arma la agenda con las reglas cuya condición
+se cumple y se dispara la de mayor prioridad; las reglas agregan hechos (`INSUFICIENTE`,
+`INESTABLE`, `CAMBIO`) que activan o bloquean a otras. Termina cuando ninguna regla aplica.
 
-Los umbrales (100 %, 85 %, 40 %) se cambian en `datos_rutas_174578.json`.
+| Regla | Prioridad | Condición (SI) | Acción (ENTONCES) | Responsable |
+|---|---|---|---|---|
+| R01 | 100 | Menos de 3 reportes válidos | INFO: se mantiene el estándar y se sigue midiendo | PLANEADOR |
+| R02 | 95 | Hay reportes anómalos | ALERTA por reporte, se excluye del cálculo | PLANEADOR |
+| R03 | 90 | Coeficiente de variación > 25 % | ESCALAMIENTO: proceso inestable, estudio de tiempos; bloquea cambios | INGENIERO_PROCESOS |
+| R04 | 80 | Desviación > +10 % y ≥ 67 % de reportes arriba | RECOMENDACIÓN: subir estándar a la mediana real | INGENIERO_PROCESOS |
+| R05 | 80 | Desviación < −10 % y ≥ 67 % de reportes abajo | RECOMENDACIÓN: bajar estándar (capacidad oculta) | INGENIERO_PROCESOS |
+| R06 | 75 | Preparación desviada más de ±20 % | RECOMENDACIÓN: ajustar preparación | INGENIERO_PROCESOS |
+| R07 | 60 | Ejecución dentro de ±10 % | APROBACIÓN: estándar confirmado | Agente |
+| R08 | 50 | Hay un cambio propuesto | Cambio ≤ 15 %: aprobación automática; ≤ 30 %: Ingeniero de procesos; > 30 %: escalar a Jefe de producción | Según el caso |
+| R09 | 40 | Impacto en costo > $1,500 MXN | ESCALAMIENTO con el sobrecosto o ahorro | JEFE_PRODUCCION |
 
-### Planeación (reasignación)
+Los umbrales están en `parametros` dentro de `datos_tiempos_174578.json`.
 
-Para cada centro crítico, el exceso es carga − capacidad. Se busca **una** orden cuyo
-tiempo cubra todo el exceso y que quepa en el alterno, prefiriendo las PLANIFICADAS (no
-necesitan aprobación) y luego la más pequeña. Si ninguna alcanza, se mueven órdenes de mayor
-a menor mientras quepan. Después se recalcula la carga y se vuelven a aplicar las reglas.
+## 6. Planeación
 
-## 6. Archivos
+El planificador junta los cambios de cada hoja de ruta y arma una **propuesta de versión**:
+versión + 1 en `BORRADOR`, creada por el agente, con el aprobador de mayor nivel que pidieron
+sus cambios, y el Total Run Time actual contra el propuesto para un lote de referencia. Después
+ordena el **plan de acciones**: primero revisar reportes anómalos, luego estudios de tiempos de
+procesos inestables y al final crear y liberar las nuevas versiones, de mayor a menor nivel de
+aprobación e impacto en costo.
 
-| Archivo | Contenido |
-|---|---|
-| `agente_capacidad_174578.py` | Agente: carga del grafo, consultas Cypher, reglas, planificador y reporte |
-| `datos_rutas_174578.json` | Escenario: 4 centros, 2 hojas de ruta, 4 órdenes (una cancelada) |
-| `consultas_174578.cypher` | Consultas para revisar el grafo en Neo4j Browser |
-| `test_agente_capacidad_174578.py` | 22 pruebas (21 locales + 1 que compara Neo4j contra el modo local) |
-| `evidencias/` | Reporte y resultado de la ejecución |
-| `../../.github/workflows/agente_capacidad_rutas_174578.yml` | CI con un contenedor de Neo4j |
+## 7. Escenario de prueba
 
-## 7. Cómo ejecutarlo
+`datos_tiempos_174578.json` tiene 3 hojas de ruta (Gaming PC, Office PC, Workstation), 3 centros,
+11 órdenes terminadas y sus 11 reportes ISA-95 (28 segmentos). Cada operación representa un caso:
+
+| Operación | Caso | Reglas |
+|---|---|---|
+| Gaming PC · Etapa 1 Base | Ejecución correcta, preparación +67 %, un reporte con paro (OP-204) | R02, R06, R07, R08 |
+| Gaming PC · Etapa 2 Energía | Sistemáticamente 20 % más rápida | R05, R08 |
+| Gaming PC · Etapa 3 Gráficos | Sistemáticamente 36 % más lenta, sobrecosto | R04, R08, R09 |
+| Office PC · Etapa 1 Base | Tiempos muy dispersos | R03 |
+| Office PC · Etapa 2 Energía | 12 % más lenta, cambio pequeño | R04, R08 |
+| Workstation · ambas | Un solo reporte | R01 |
+
+## 8. Ejecución
 
 ```bash
 pip install -r Rutas/174578-IARutas/requirements.txt
 
-# Sin base de datos
-python Rutas/174578-IARutas/agente_capacidad_174578.py --modo local
+# Sin base de datos (cálculo de referencia en Python)
+python Rutas/174578-IARutas/agente_tiempos_174578.py --modo local
 
-# Con Neo4j (local, Aura o el contenedor del workflow)
+# Contra Neo4j
 export NEO4J_URI=bolt://localhost:7687 NEO4J_USERNAME=neo4j NEO4J_PASSWORD=...
-python Rutas/174578-IARutas/agente_capacidad_174578.py --modo neo4j
+python Rutas/174578-IARutas/agente_tiempos_174578.py --modo neo4j
 
-# Pruebas
-python -m pytest Rutas/174578-IARutas -v --rootdir Rutas/174578-IARutas
+# Pruebas (las de integración corren si existe NEO4J_URI)
+python -m pytest Rutas/174578-IARutas -v
 ```
 
-## 8. Resultado con el escenario incluido
+El workflow `.github/workflows/agente_tiempos_rutas_174578.yml` levanta Neo4j 5 como servicio,
+corre las pruebas unitarias y de integración (incluida la que verifica que Cypher da lo mismo que
+el cálculo en Python), ejecuta el agente, publica el reporte en el resumen del job y sube las
+evidencias como artefacto.
 
-- **Cuello de botella:** `CT-ENS-01` (Ensamble base) al **123.5 %**: 49.42 h de 40 h.
-- **Plan:** mover la Etapa 1 de `OP-102` (11.42 h, PLANIFICADA, aprobación automática) al
-  alterno `CT-ENS-02`. `CT-ENS-01` baja a 95 %, y `CT-ENS-02` queda en 57 %.
-- **Alertas de margen bajo:** `CT-ENS-01` (95 %) y `CT-GRA-01` (92 %, sin alterno).
-- **Escalamiento:** `OP-103` necesita 1.33 días hábiles y tiene 1. Se sugiere mover
-  `fecha_fin` al 2026-12-11.
-- `OP-104` está CANCELADA y no cuenta en la carga.
+## 9. Archivos
 
-El detalle está en `evidencias/reporte_174578.md`. En GitHub Actions, la ejecución contra
-Neo4j queda en el resumen del job y en el artefacto `evidencias-agente-capacidad-174578`.
+| Archivo | Contenido |
+|---|---|
+| `agente_tiempos_174578.py` | Agente: lectura ISA-95, conector Neo4j, sistema experto, planificador y reporte |
+| `consultas_174578.cypher` | Consultas Cypher para Neo4j Browser |
+| `datos_tiempos_174578.json` | Escenario de prueba y parámetros |
+| `test_agente_tiempos_174578.py` | 17 pruebas unitarias y 3 de integración con Neo4j |
+| `evidencias/` | Reportes de ejecución (local y Neo4j en GitHub Actions) |
 
-## 9. Limitaciones
+## 10. Supuestos y limitaciones
 
-- La carga se reparte en todo el horizonte; no se programa hora por hora (eso sería un
-  *scheduling* detallado).
-- El tiempo de flujo supone que la orden tiene el centro disponible para ella sola.
-- Los datos del escenario son de prueba; los tiempos de la Gaming PC salen del JSON ISA-95
-  del equipo. Las capacidades de los centros son supuestos.
+- El tiempo de ejecución estándar es por pieza; la preparación se cuenta una vez por orden.
+- La preparación real viene en `SegmentData` con ID `SetupTimeMin`; si no viene, se toma 0.
+- Los reportes se toman como de un solo centro por segmento (`EquipmentActual`).
+- El agente **propone** la versión nueva; crearla y liberarla en PostgreSQL sigue el flujo de
+  aprobación de la hoja de ruta (172122 / 178218).

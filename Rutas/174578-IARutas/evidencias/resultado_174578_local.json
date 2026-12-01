@@ -1,0 +1,421 @@
+{
+  "agente": "AGENTE_TIEMPOS_174578",
+  "modo": "local",
+  "periodo": {
+    "inicio": "2026-11-09",
+    "fin": "2026-11-27"
+  },
+  "parametros": {
+    "min_muestras": 3,
+    "tolerancia_pct": 10,
+    "tolerancia_preparacion_pct": 20,
+    "proporcion_sistematica": 0.67,
+    "cv_max": 0.25,
+    "factor_anomalia_alto": 2.0,
+    "factor_anomalia_bajo": 0.5,
+    "aprobacion_automatica_pct": 15,
+    "aprobacion_ingenieria_pct": 30,
+    "impacto_costo_escalar": 1500,
+    "lote_referencia": 10
+  },
+  "reportes_procesados": 28,
+  "operaciones": [
+    {
+      "operacion": "RUTA-GAMING-PC-v1-1",
+      "hoja_ruta": "RUTA-GAMING-PC",
+      "version": 1,
+      "secuencia": 1,
+      "etapa": "Etapa_1_Base",
+      "centro": "CT-ENS-01",
+      "costo_hora": 180.0,
+      "std_prep_min": 15.0,
+      "std_ejec_min": 30.0,
+      "n_reportes": 6,
+      "n_validos": 5,
+      "anomalias": [
+        {
+          "folio": "OP-204",
+          "min_por_pieza": 93.0,
+          "factor": 3.1
+        }
+      ],
+      "real_ejec_media": 30.29,
+      "real_ejec_mediana": 30.58,
+      "cv": 0.026,
+      "proporcion_arriba": 0.6,
+      "proporcion_abajo": 0.4,
+      "real_prep_mediana": 25.0,
+      "piezas_validas": 49.0,
+      "desviacion_pct": 1.0,
+      "desviacion_prep_pct": 66.7,
+      "impacto_costo": 42.63,
+      "reglas_disparadas": [
+        "R02",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "aprobador": "AGENTE_TIEMPOS_174578"
+    },
+    {
+      "operacion": "RUTA-GAMING-PC-v1-2",
+      "hoja_ruta": "RUTA-GAMING-PC",
+      "version": 1,
+      "secuencia": 2,
+      "etapa": "Etapa_2_Energia",
+      "centro": "CT-ENE-01",
+      "costo_hora": 150.0,
+      "std_prep_min": 10.0,
+      "std_ejec_min": 20.0,
+      "n_reportes": 6,
+      "n_validos": 6,
+      "anomalias": [],
+      "real_ejec_media": 16.08,
+      "real_ejec_mediana": 16.08,
+      "cv": 0.021,
+      "proporcion_arriba": 0.0,
+      "proporcion_abajo": 1.0,
+      "real_prep_mediana": 10.0,
+      "piezas_validas": 55.0,
+      "desviacion_pct": -19.6,
+      "desviacion_prep_pct": 0.0,
+      "impacto_costo": -539.0,
+      "reglas_disparadas": [
+        "R05",
+        "R08"
+      ],
+      "aprobador": "INGENIERO_PROCESOS"
+    },
+    {
+      "operacion": "RUTA-GAMING-PC-v1-3",
+      "hoja_ruta": "RUTA-GAMING-PC",
+      "version": 1,
+      "secuencia": 3,
+      "etapa": "Etapa_3_Graficos",
+      "centro": "CT-GRA-01",
+      "costo_hora": 220.0,
+      "std_prep_min": 10.0,
+      "std_ejec_min": 25.0,
+      "n_reportes": 6,
+      "n_validos": 6,
+      "anomalias": [],
+      "real_ejec_media": 34.13,
+      "real_ejec_mediana": 34.11,
+      "cv": 0.016,
+      "proporcion_arriba": 1.0,
+      "proporcion_abajo": 0.0,
+      "real_prep_mediana": 10.5,
+      "piezas_validas": 55.0,
+      "desviacion_pct": 36.5,
+      "desviacion_prep_pct": 5.0,
+      "impacto_costo": 1841.22,
+      "reglas_disparadas": [
+        "R04",
+        "R08",
+        "R09"
+      ],
+      "aprobador": "JEFE_PRODUCCION"
+    },
+    {
+      "operacion": "RUTA-OFFICE-PC-v1-1",
+      "hoja_ruta": "RUTA-OFFICE-PC",
+      "version": 1,
+      "secuencia": 1,
+      "etapa": "Etapa_1_Base",
+      "centro": "CT-ENS-01",
+      "costo_hora": 180.0,
+      "std_prep_min": 10.0,
+      "std_ejec_min": 20.0,
+      "n_reportes": 4,
+      "n_validos": 4,
+      "anomalias": [],
+      "real_ejec_media": 22.0,
+      "real_ejec_mediana": 22.0,
+      "cv": 0.259,
+      "proporcion_arriba": 0.5,
+      "proporcion_abajo": 0.5,
+      "real_prep_mediana": 10.0,
+      "piezas_validas": 65.0,
+      "desviacion_pct": 10.0,
+      "desviacion_prep_pct": 0.0,
+      "impacto_costo": 390.0,
+      "reglas_disparadas": [
+        "R03"
+      ],
+      "aprobador": null
+    },
+    {
+      "operacion": "RUTA-OFFICE-PC-v1-2",
+      "hoja_ruta": "RUTA-OFFICE-PC",
+      "version": 1,
+      "secuencia": 2,
+      "etapa": "Etapa_2_Energia",
+      "centro": "CT-ENE-01",
+      "costo_hora": 150.0,
+      "std_prep_min": 5.0,
+      "std_ejec_min": 12.0,
+      "n_reportes": 4,
+      "n_validos": 4,
+      "anomalias": [],
+      "real_ejec_media": 13.45,
+      "real_ejec_mediana": 13.46,
+      "cv": 0.007,
+      "proporcion_arriba": 1.0,
+      "proporcion_abajo": 0.0,
+      "real_prep_mediana": 5.0,
+      "piezas_validas": 65.0,
+      "desviacion_pct": 12.1,
+      "desviacion_prep_pct": 0.0,
+      "impacto_costo": 235.62,
+      "reglas_disparadas": [
+        "R04",
+        "R08"
+      ],
+      "aprobador": "AGENTE_TIEMPOS_174578"
+    },
+    {
+      "operacion": "RUTA-WORKSTATION-v1-1",
+      "hoja_ruta": "RUTA-WORKSTATION",
+      "version": 1,
+      "secuencia": 1,
+      "etapa": "Etapa_1_Base",
+      "centro": "CT-ENS-01",
+      "costo_hora": 180.0,
+      "std_prep_min": 15.0,
+      "std_ejec_min": 40.0,
+      "n_reportes": 1,
+      "n_validos": 1,
+      "anomalias": [],
+      "real_ejec_media": 48.0,
+      "real_ejec_mediana": 48.0,
+      "cv": 0.0,
+      "proporcion_arriba": 1.0,
+      "proporcion_abajo": 0.0,
+      "real_prep_mediana": 15.0,
+      "piezas_validas": 5.0,
+      "desviacion_pct": 20.0,
+      "desviacion_prep_pct": 0.0,
+      "impacto_costo": 120.0,
+      "reglas_disparadas": [
+        "R01"
+      ],
+      "aprobador": null
+    },
+    {
+      "operacion": "RUTA-WORKSTATION-v1-2",
+      "hoja_ruta": "RUTA-WORKSTATION",
+      "version": 1,
+      "secuencia": 2,
+      "etapa": "Etapa_3_Graficos",
+      "centro": "CT-GRA-01",
+      "costo_hora": 220.0,
+      "std_prep_min": 15.0,
+      "std_ejec_min": 35.0,
+      "n_reportes": 1,
+      "n_validos": 1,
+      "anomalias": [],
+      "real_ejec_media": 43.8,
+      "real_ejec_mediana": 43.8,
+      "cv": 0.0,
+      "proporcion_arriba": 1.0,
+      "proporcion_abajo": 0.0,
+      "real_prep_mediana": 16.0,
+      "piezas_validas": 5.0,
+      "desviacion_pct": 25.1,
+      "desviacion_prep_pct": 6.7,
+      "impacto_costo": 161.33,
+      "reglas_disparadas": [
+        "R01"
+      ],
+      "aprobador": null
+    }
+  ],
+  "acciones": [
+    {
+      "tipo": "ALERTA",
+      "severidad": "MEDIA",
+      "operacion": "RUTA-GAMING-PC-v1-1",
+      "mensaje": "Reporte anómalo de OP-204: 93.0 min/pieza (3.1x el estándar). Se excluye del cálculo; verificar paro o captura.",
+      "regla": "R02",
+      "responsable": "PLANEADOR"
+    },
+    {
+      "tipo": "RECOMENDACION",
+      "severidad": "MEDIA",
+      "operacion": "RUTA-GAMING-PC-v1-1",
+      "mensaje": "Preparación desviada +66.7 % (25.0 vs 15.0 min). Ajustar la preparación a 25.0 min o revisar el cambio de modelo.",
+      "regla": "R06",
+      "responsable": "INGENIERO_PROCESOS"
+    },
+    {
+      "tipo": "APROBACION",
+      "severidad": "INFO",
+      "operacion": "RUTA-GAMING-PC-v1-1",
+      "mensaje": "Estándar confirmado: desviación +1.0 % dentro de ±10 %.",
+      "regla": "R07",
+      "responsable": "AGENTE_TIEMPOS_174578"
+    },
+    {
+      "tipo": "APROBACION",
+      "severidad": "INFO",
+      "operacion": "RUTA-GAMING-PC-v1-1",
+      "mensaje": "La operación cambia +3.2 % (preparación + ejecución de un lote de 10 piezas), ≤ 15 %: aprobado automáticamente para la nueva versión en BORRADOR.",
+      "regla": "R08",
+      "responsable": "AGENTE_TIEMPOS_174578"
+    },
+    {
+      "tipo": "RECOMENDACION",
+      "severidad": "MEDIA",
+      "operacion": "RUTA-GAMING-PC-v1-2",
+      "mensaje": "Desviación sistemática rápida: -19.6 % (16.08 vs 20.0 min/pieza). Hay capacidad oculta; bajar el estándar a 16.0 min/pieza.",
+      "regla": "R05",
+      "responsable": "INGENIERO_PROCESOS"
+    },
+    {
+      "tipo": "APROBACION",
+      "severidad": "MEDIA",
+      "operacion": "RUTA-GAMING-PC-v1-2",
+      "mensaje": "La operación cambia -19.0 % (preparación + ejecución de un lote de 10 piezas): requiere aprobación del Ingeniero de procesos.",
+      "regla": "R08",
+      "responsable": "INGENIERO_PROCESOS"
+    },
+    {
+      "tipo": "RECOMENDACION",
+      "severidad": "ALTA",
+      "operacion": "RUTA-GAMING-PC-v1-3",
+      "mensaje": "Desviación sistemática lenta: +36.5 % (34.13 vs 25.0 min/pieza). Subir el estándar de ejecución a 34.0 min/pieza.",
+      "regla": "R04",
+      "responsable": "INGENIERO_PROCESOS"
+    },
+    {
+      "tipo": "ESCALAMIENTO",
+      "severidad": "ALTA",
+      "operacion": "RUTA-GAMING-PC-v1-3",
+      "mensaje": "La operación cambia +34.6 % (preparación + ejecución de un lote de 10 piezas), > 30 %: escalar al Jefe de producción.",
+      "regla": "R08",
+      "responsable": "JEFE_PRODUCCION"
+    },
+    {
+      "tipo": "ESCALAMIENTO",
+      "severidad": "ALTA",
+      "operacion": "RUTA-GAMING-PC-v1-3",
+      "mensaje": "Impacto en el periodo: sobrecosto de $1,841.22 MXN (umbral $1,500).",
+      "regla": "R09",
+      "responsable": "JEFE_PRODUCCION"
+    },
+    {
+      "tipo": "ESCALAMIENTO",
+      "severidad": "ALTA",
+      "operacion": "RUTA-OFFICE-PC-v1-1",
+      "mensaje": "Proceso inestable: variación 25.9 % (máx. 25 %). No se ajusta el estándar; hacer estudio de tiempos y estandarizar el método.",
+      "regla": "R03",
+      "responsable": "INGENIERO_PROCESOS"
+    },
+    {
+      "tipo": "RECOMENDACION",
+      "severidad": "ALTA",
+      "operacion": "RUTA-OFFICE-PC-v1-2",
+      "mensaje": "Desviación sistemática lenta: +12.1 % (13.45 vs 12.0 min/pieza). Subir el estándar de ejecución a 13.5 min/pieza.",
+      "regla": "R04",
+      "responsable": "INGENIERO_PROCESOS"
+    },
+    {
+      "tipo": "APROBACION",
+      "severidad": "INFO",
+      "operacion": "RUTA-OFFICE-PC-v1-2",
+      "mensaje": "La operación cambia +12.0 % (preparación + ejecución de un lote de 10 piezas), ≤ 15 %: aprobado automáticamente para la nueva versión en BORRADOR.",
+      "regla": "R08",
+      "responsable": "AGENTE_TIEMPOS_174578"
+    },
+    {
+      "tipo": "INFO",
+      "severidad": "INFO",
+      "operacion": "RUTA-WORKSTATION-v1-1",
+      "mensaje": "Solo 1 reporte(s) válido(s); se necesitan 3. Se mantiene el estándar y se sigue recolectando.",
+      "regla": "R01",
+      "responsable": "PLANEADOR"
+    },
+    {
+      "tipo": "INFO",
+      "severidad": "INFO",
+      "operacion": "RUTA-WORKSTATION-v1-2",
+      "mensaje": "Solo 1 reporte(s) válido(s); se necesitan 3. Se mantiene el estándar y se sigue recolectando.",
+      "regla": "R01",
+      "responsable": "PLANEADOR"
+    }
+  ],
+  "propuestas_version": [
+    {
+      "hoja_ruta": "RUTA-GAMING-PC",
+      "version_actual": 1,
+      "version_propuesta": 2,
+      "estatus": "BORRADOR",
+      "creado_por": "AGENTE_TIEMPOS_174578",
+      "aprobador_requerido": "JEFE_PRODUCCION",
+      "lote_referencia": 10,
+      "total_run_time_actual": 785.0,
+      "total_run_time_propuesto": 845.0,
+      "cambio_total_pct": 7.6,
+      "impacto_costo_periodo": 1302.22,
+      "cambios": [
+        {
+          "operacion": "RUTA-GAMING-PC-v1-1",
+          "campo": "tiempo_preparacion_min",
+          "actual": 15.0,
+          "propuesto": 25.0,
+          "cambio_pct": 66.7
+        },
+        {
+          "operacion": "RUTA-GAMING-PC-v1-2",
+          "campo": "tiempo_ejecucion_min",
+          "actual": 20.0,
+          "propuesto": 16.0,
+          "cambio_pct": -20.0
+        },
+        {
+          "operacion": "RUTA-GAMING-PC-v1-3",
+          "campo": "tiempo_ejecucion_min",
+          "actual": 25.0,
+          "propuesto": 34.0,
+          "cambio_pct": 36.0
+        }
+      ]
+    },
+    {
+      "hoja_ruta": "RUTA-OFFICE-PC",
+      "version_actual": 1,
+      "version_propuesta": 2,
+      "estatus": "BORRADOR",
+      "creado_por": "AGENTE_TIEMPOS_174578",
+      "aprobador_requerido": "AGENTE_TIEMPOS_174578",
+      "lote_referencia": 10,
+      "total_run_time_actual": 335.0,
+      "total_run_time_propuesto": 350.0,
+      "cambio_total_pct": 4.5,
+      "impacto_costo_periodo": 235.62,
+      "cambios": [
+        {
+          "operacion": "RUTA-OFFICE-PC-v1-2",
+          "campo": "tiempo_ejecucion_min",
+          "actual": 12.0,
+          "propuesto": 13.5,
+          "cambio_pct": 12.5
+        }
+      ]
+    }
+  ],
+  "plan_acciones": [
+    "Revisar 1 reporte(s) anómalo(s) con el Planeador antes de usarlos.",
+    "Estudio de tiempos en RUTA-OFFICE-PC-v1-1 (proceso inestable) con el Ingeniero de procesos.",
+    "Crear RUTA-GAMING-PC v2 en BORRADOR (3 cambio(s), Total Run Time 785.0 → 845.0 min para lote de 10); liberar con JEFE_PRODUCCION. La versión vigente no se modifica (RN-13) y las órdenes ya liberadas conservan su ruta (F3).",
+    "Crear RUTA-OFFICE-PC v2 en BORRADOR (1 cambio(s), Total Run Time 335.0 → 350.0 min para lote de 10); liberar con aprobación automática. La versión vigente no se modifica (RN-13) y las órdenes ya liberadas conservan su ruta (F3)."
+  ],
+  "resumen": {
+    "ALERTA": 1,
+    "RECOMENDACION": 4,
+    "APROBACION": 4,
+    "ESCALAMIENTO": 3,
+    "INFO": 2
+  },
+  "nodos_neo4j": {}
+}
