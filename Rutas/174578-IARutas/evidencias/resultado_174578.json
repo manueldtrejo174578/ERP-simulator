@@ -1,0 +1,220 @@
+{
+  "agente": "Agente de Capacidad y Cuellos de Botella en Rutas",
+  "matricula": "174578",
+  "generado_en": "2026-11-30T18:28:30",
+  "horizonte": {
+    "inicio": "2026-12-07",
+    "fin": "2026-12-11",
+    "dias_habiles": 5
+  },
+  "umbrales": {
+    "critico_pct": 100,
+    "alerta_pct": 85,
+    "subutilizado_pct": 40
+  },
+  "carga_inicial": [
+    {
+      "centro": "CT-ENE-01",
+      "nombre": "Energia y cableado",
+      "capacidad_horas": 40.0,
+      "carga_horas": 32.92,
+      "utilizacion_pct": 82.3,
+      "estado": "OK",
+      "ordenes": {
+        "OP-101": 20.17,
+        "OP-102": 7.58,
+        "OP-103": 5.17
+      }
+    },
+    {
+      "centro": "CT-ENS-01",
+      "nombre": "Ensamble base - Linea 1",
+      "capacidad_horas": 40.0,
+      "carga_horas": 49.42,
+      "utilizacion_pct": 123.5,
+      "estado": "CRITICO",
+      "ordenes": {
+        "OP-101": 30.25,
+        "OP-102": 11.42,
+        "OP-103": 7.75
+      }
+    },
+    {
+      "centro": "CT-ENS-02",
+      "nombre": "Ensamble base - Linea 2 (medio turno)",
+      "capacidad_horas": 20.0,
+      "carga_horas": 0.0,
+      "utilizacion_pct": 0.0,
+      "estado": "SUBUTILIZADO",
+      "ordenes": {}
+    },
+    {
+      "centro": "CT-GRA-01",
+      "nombre": "Graficos y pruebas",
+      "capacidad_horas": 27.5,
+      "carga_horas": 25.33,
+      "utilizacion_pct": 92.1,
+      "estado": "ALERTA",
+      "ordenes": {
+        "OP-101": 20.17,
+        "OP-103": 5.17
+      }
+    }
+  ],
+  "reasignaciones": [
+    {
+      "folio": "OP-102",
+      "estatus": "PLANIFICADA",
+      "etapa": "Etapa_1_Base",
+      "secuencia": 1,
+      "de": "CT-ENS-01",
+      "a": "CT-ENS-02",
+      "horas": 11.42,
+      "aprobacion": "AUTOMATICA"
+    }
+  ],
+  "carga_propuesta": [
+    {
+      "centro": "CT-ENE-01",
+      "nombre": "Energia y cableado",
+      "capacidad_horas": 40.0,
+      "carga_horas": 32.92,
+      "utilizacion_pct": 82.3,
+      "estado": "OK",
+      "ordenes": {
+        "OP-101": 20.17,
+        "OP-102": 7.58,
+        "OP-103": 5.17
+      }
+    },
+    {
+      "centro": "CT-ENS-01",
+      "nombre": "Ensamble base - Linea 1",
+      "capacidad_horas": 40.0,
+      "carga_horas": 38.0,
+      "utilizacion_pct": 95.0,
+      "estado": "ALERTA",
+      "ordenes": {
+        "OP-101": 30.25,
+        "OP-103": 7.75
+      }
+    },
+    {
+      "centro": "CT-ENS-02",
+      "nombre": "Ensamble base - Linea 2 (medio turno)",
+      "capacidad_horas": 20.0,
+      "carga_horas": 11.42,
+      "utilizacion_pct": 57.1,
+      "estado": "OK",
+      "ordenes": {
+        "OP-102": 11.42
+      }
+    },
+    {
+      "centro": "CT-GRA-01",
+      "nombre": "Graficos y pruebas",
+      "capacidad_horas": 27.5,
+      "carga_horas": 25.33,
+      "utilizacion_pct": 92.1,
+      "estado": "ALERTA",
+      "ordenes": {
+        "OP-101": 20.17,
+        "OP-103": 5.17
+      }
+    }
+  ],
+  "ordenes": [
+    {
+      "folio": "OP-101",
+      "estatus": "LIBERADA",
+      "cantidad": 20.0,
+      "fecha_inicio": "2026-12-07",
+      "fecha_fin": "2026-12-11",
+      "dias_disponibles": 5,
+      "tiempo_flujo_dias": 4.14,
+      "cumple_horizonte": true,
+      "fecha_fin_sugerida": "2026-12-11"
+    },
+    {
+      "folio": "OP-102",
+      "estatus": "PLANIFICADA",
+      "cantidad": 15.0,
+      "fecha_inicio": "2026-12-07",
+      "fecha_fin": "2026-12-11",
+      "dias_disponibles": 5,
+      "tiempo_flujo_dias": 2.93,
+      "cumple_horizonte": true,
+      "fecha_fin_sugerida": "2026-12-09"
+    },
+    {
+      "folio": "OP-103",
+      "estatus": "PLANIFICADA",
+      "cantidad": 5.0,
+      "fecha_inicio": "2026-12-10",
+      "fecha_fin": "2026-12-10",
+      "dias_disponibles": 1,
+      "tiempo_flujo_dias": 1.33,
+      "cumple_horizonte": false,
+      "fecha_fin_sugerida": "2026-12-11"
+    }
+  ],
+  "acciones": [
+    {
+      "tipo": "ALERTA",
+      "severidad": "ALTA",
+      "objetivo": "CT-ENS-01",
+      "mensaje": "Cuello de botella: CT-ENS-01 (Ensamble base - Linea 1) al 123.5 % (49.42 h de 40.0 h).",
+      "regla": "R1",
+      "responsable": ""
+    },
+    {
+      "tipo": "ALERTA",
+      "severidad": "CRITICO",
+      "objetivo": "CT-ENS-01",
+      "mensaje": "Sobrecarga de 9.42 h (123.5 %).",
+      "regla": "R2",
+      "responsable": ""
+    },
+    {
+      "tipo": "RECOMENDACION",
+      "severidad": "ALTA",
+      "objetivo": "OP-102",
+      "mensaje": "Mover Etapa_1_Base de OP-102 (11.42 h) de CT-ENS-01 a su alterno CT-ENS-02.",
+      "regla": "R3",
+      "responsable": ""
+    },
+    {
+      "tipo": "APROBACION",
+      "severidad": "MEDIA",
+      "objetivo": "OP-102",
+      "mensaje": "Reasignación aprobada automáticamente: la orden está PLANIFICADA.",
+      "regla": "R4",
+      "responsable": "AGENTE"
+    },
+    {
+      "tipo": "ALERTA",
+      "severidad": "MEDIA",
+      "objetivo": "CT-ENS-01",
+      "mensaje": "Margen bajo: 95.0 %, quedan 2.0 h libres. No aceptar más órdenes en este centro sin revisar.",
+      "regla": "R6",
+      "responsable": ""
+    },
+    {
+      "tipo": "ALERTA",
+      "severidad": "MEDIA",
+      "objetivo": "CT-GRA-01",
+      "mensaje": "Margen bajo: 92.1 %, quedan 2.17 h libres. No tiene centro alterno. No aceptar más órdenes en este centro sin revisar.",
+      "regla": "R6",
+      "responsable": ""
+    },
+    {
+      "tipo": "ESCALAMIENTO",
+      "severidad": "ALTA",
+      "objetivo": "OP-103",
+      "mensaje": "Necesita 1.33 días hábiles y tiene 1. Sugerencia: mover fecha_fin a 2026-12-11 o dividir el lote.",
+      "regla": "R8",
+      "responsable": "JEFE_PRODUCCION"
+    }
+  ],
+  "modo": "local"
+}
