@@ -1,0 +1,1066 @@
+{
+ "descripcion": "Escenario del Agente de Desviacion de Tiempos Reales vs Estandar (174578). Hojas de ruta con nombres de Rutas/Scheme.sql; reportes de planta en formato ISA-95 OperationsResponse/SegmentResponse como 172122_gaming_pc_ruta_isa95.json.",
+ "periodo": {
+  "inicio": "2026-11-09",
+  "fin": "2026-11-27"
+ },
+ "parametros": {
+  "min_muestras": 3,
+  "tolerancia_pct": 10,
+  "tolerancia_preparacion_pct": 20,
+  "proporcion_sistematica": 0.67,
+  "cv_max": 0.25,
+  "factor_anomalia_alto": 2.0,
+  "factor_anomalia_bajo": 0.5,
+  "aprobacion_automatica_pct": 15,
+  "aprobacion_ingenieria_pct": 30,
+  "impacto_costo_escalar": 1500,
+  "lote_referencia": 10
+ },
+ "centros_trabajo": [
+  {
+   "codigo": "CT-ENS-01",
+   "nombre": "Ensamble base",
+   "capacidad_horas_dia": 8,
+   "costo_hora": 180
+  },
+  {
+   "codigo": "CT-ENE-01",
+   "nombre": "Energia y cableado",
+   "capacidad_horas_dia": 8,
+   "costo_hora": 150
+  },
+  {
+   "codigo": "CT-GRA-01",
+   "nombre": "Graficos y pruebas",
+   "capacidad_horas_dia": 8,
+   "costo_hora": 220
+  }
+ ],
+ "hojas_ruta": [
+  {
+   "numero": "RUTA-GAMING-PC",
+   "version": 1,
+   "estatus": "LIBERADA",
+   "material": "Gaming_PC",
+   "operaciones": [
+    {
+     "secuencia": 1,
+     "etapa": "Etapa_1_Base",
+     "centro_trabajo": "CT-ENS-01",
+     "tiempo_preparacion_min": 15,
+     "tiempo_ejecucion_min": 30,
+     "dias_espera": 0
+    },
+    {
+     "secuencia": 2,
+     "etapa": "Etapa_2_Energia",
+     "centro_trabajo": "CT-ENE-01",
+     "tiempo_preparacion_min": 10,
+     "tiempo_ejecucion_min": 20,
+     "dias_espera": 0
+    },
+    {
+     "secuencia": 3,
+     "etapa": "Etapa_3_Graficos",
+     "centro_trabajo": "CT-GRA-01",
+     "tiempo_preparacion_min": 10,
+     "tiempo_ejecucion_min": 25,
+     "dias_espera": 0
+    }
+   ]
+  },
+  {
+   "numero": "RUTA-OFFICE-PC",
+   "version": 1,
+   "estatus": "LIBERADA",
+   "material": "Office_PC",
+   "operaciones": [
+    {
+     "secuencia": 1,
+     "etapa": "Etapa_1_Base",
+     "centro_trabajo": "CT-ENS-01",
+     "tiempo_preparacion_min": 10,
+     "tiempo_ejecucion_min": 20,
+     "dias_espera": 0
+    },
+    {
+     "secuencia": 2,
+     "etapa": "Etapa_2_Energia",
+     "centro_trabajo": "CT-ENE-01",
+     "tiempo_preparacion_min": 5,
+     "tiempo_ejecucion_min": 12,
+     "dias_espera": 0
+    }
+   ]
+  },
+  {
+   "numero": "RUTA-WORKSTATION",
+   "version": 1,
+   "estatus": "LIBERADA",
+   "material": "Workstation_PC",
+   "operaciones": [
+    {
+     "secuencia": 1,
+     "etapa": "Etapa_1_Base",
+     "centro_trabajo": "CT-ENS-01",
+     "tiempo_preparacion_min": 15,
+     "tiempo_ejecucion_min": 40,
+     "dias_espera": 0
+    },
+    {
+     "secuencia": 2,
+     "etapa": "Etapa_3_Graficos",
+     "centro_trabajo": "CT-GRA-01",
+     "tiempo_preparacion_min": 15,
+     "tiempo_ejecucion_min": 35,
+     "dias_espera": 0
+    }
+   ]
+  }
+ ],
+ "ordenes_produccion": [
+  {
+   "folio": "OP-201",
+   "material": "Gaming_PC",
+   "cantidad": 10,
+   "hoja_ruta": "RUTA-GAMING-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-09",
+   "fecha_fin": "2026-11-09"
+  },
+  {
+   "folio": "OP-202",
+   "material": "Gaming_PC",
+   "cantidad": 8,
+   "hoja_ruta": "RUTA-GAMING-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-10",
+   "fecha_fin": "2026-11-10"
+  },
+  {
+   "folio": "OP-203",
+   "material": "Gaming_PC",
+   "cantidad": 12,
+   "hoja_ruta": "RUTA-GAMING-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-11",
+   "fecha_fin": "2026-11-11"
+  },
+  {
+   "folio": "OP-204",
+   "material": "Gaming_PC",
+   "cantidad": 6,
+   "hoja_ruta": "RUTA-GAMING-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-12",
+   "fecha_fin": "2026-11-12"
+  },
+  {
+   "folio": "OP-205",
+   "material": "Gaming_PC",
+   "cantidad": 10,
+   "hoja_ruta": "RUTA-GAMING-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-16",
+   "fecha_fin": "2026-11-16"
+  },
+  {
+   "folio": "OP-206",
+   "material": "Gaming_PC",
+   "cantidad": 9,
+   "hoja_ruta": "RUTA-GAMING-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-17",
+   "fecha_fin": "2026-11-17"
+  },
+  {
+   "folio": "OP-301",
+   "material": "Office_PC",
+   "cantidad": 15,
+   "hoja_ruta": "RUTA-OFFICE-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-13",
+   "fecha_fin": "2026-11-13"
+  },
+  {
+   "folio": "OP-302",
+   "material": "Office_PC",
+   "cantidad": 20,
+   "hoja_ruta": "RUTA-OFFICE-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-18",
+   "fecha_fin": "2026-11-18"
+  },
+  {
+   "folio": "OP-303",
+   "material": "Office_PC",
+   "cantidad": 12,
+   "hoja_ruta": "RUTA-OFFICE-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-19",
+   "fecha_fin": "2026-11-19"
+  },
+  {
+   "folio": "OP-304",
+   "material": "Office_PC",
+   "cantidad": 18,
+   "hoja_ruta": "RUTA-OFFICE-PC",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-20",
+   "fecha_fin": "2026-11-20"
+  },
+  {
+   "folio": "OP-401",
+   "material": "Workstation_PC",
+   "cantidad": 5,
+   "hoja_ruta": "RUTA-WORKSTATION",
+   "version": 1,
+   "estatus": "TERMINADA",
+   "fecha_inicio": "2026-11-23",
+   "fecha_fin": "2026-11-23"
+  }
+ ],
+ "reportes_isa95": [
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-201",
+    "OperationsRequestID": "OP-201",
+    "OperationsDefinitionID": "RUTA-GAMING-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-09T08:00:00Z",
+    "ActualEndTime": "2026-11-09T22:41:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-09T08:00:00Z",
+      "ActualEndTime": "2026-11-09T13:33:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "24",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-09T13:48:00Z",
+      "ActualEndTime": "2026-11-09T16:38:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "10",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 3,
+      "ProcessSegmentID": "Etapa_3_Graficos",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-GRA-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-09T16:53:00Z",
+      "ActualEndTime": "2026-11-09T22:41:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "10",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Gaming_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 10,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-202",
+    "OperationsRequestID": "OP-202",
+    "OperationsDefinitionID": "RUTA-GAMING-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-10T08:00:00Z",
+    "ActualEndTime": "2026-11-10T19:56:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-10T08:00:00Z",
+      "ActualEndTime": "2026-11-10T12:19:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "26",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-10T12:34:00Z",
+      "ActualEndTime": "2026-11-10T14:54:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "9",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 3,
+      "ProcessSegmentID": "Etapa_3_Graficos",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-GRA-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-10T15:09:00Z",
+      "ActualEndTime": "2026-11-10T19:56:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "11",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Gaming_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 8,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-203",
+    "OperationsRequestID": "OP-203",
+    "OperationsDefinitionID": "RUTA-GAMING-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-11T08:00:00Z",
+    "ActualEndTime": "2026-11-12T01:09:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-11T08:00:00Z",
+      "ActualEndTime": "2026-11-11T14:32:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "25",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-11T14:47:00Z",
+      "ActualEndTime": "2026-11-11T18:05:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "11",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 3,
+      "ProcessSegmentID": "Etapa_3_Graficos",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-GRA-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-11T18:20:00Z",
+      "ActualEndTime": "2026-11-12T01:09:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "10",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Gaming_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 12,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-204",
+    "OperationsRequestID": "OP-204",
+    "OperationsDefinitionID": "RUTA-GAMING-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-12T08:00:00Z",
+    "ActualEndTime": "2026-11-12T23:39:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-12T08:00:00Z",
+      "ActualEndTime": "2026-11-12T17:40:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "22",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-12T17:55:00Z",
+      "ActualEndTime": "2026-11-12T19:42:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "10",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 3,
+      "ProcessSegmentID": "Etapa_3_Graficos",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-GRA-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-12T19:57:00Z",
+      "ActualEndTime": "2026-11-12T23:39:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "12",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Gaming_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 6,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-205",
+    "OperationsRequestID": "OP-205",
+    "OperationsDefinitionID": "RUTA-GAMING-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-16T08:00:00Z",
+    "ActualEndTime": "2026-11-16T22:47:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-16T08:00:00Z",
+      "ActualEndTime": "2026-11-16T13:39:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "27",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-16T13:54:00Z",
+      "ActualEndTime": "2026-11-16T16:42:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "10",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 3,
+      "ProcessSegmentID": "Etapa_3_Graficos",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-GRA-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-16T16:57:00Z",
+      "ActualEndTime": "2026-11-16T22:47:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "10",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Gaming_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 10,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-206",
+    "OperationsRequestID": "OP-206",
+    "OperationsDefinitionID": "RUTA-GAMING-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-17T08:00:00Z",
+    "ActualEndTime": "2026-11-17T21:19:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-17T08:00:00Z",
+      "ActualEndTime": "2026-11-17T12:52:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "25",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-17T13:07:00Z",
+      "ActualEndTime": "2026-11-17T15:45:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "9",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 3,
+      "ProcessSegmentID": "Etapa_3_Graficos",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-GRA-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-17T16:00:00Z",
+      "ActualEndTime": "2026-11-17T21:19:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "11",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Gaming_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 9,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-301",
+    "OperationsRequestID": "OP-301",
+    "OperationsDefinitionID": "RUTA-OFFICE-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-13T08:00:00Z",
+    "ActualEndTime": "2026-11-13T15:37:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-13T08:00:00Z",
+      "ActualEndTime": "2026-11-13T11:55:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "10",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-13T12:10:00Z",
+      "ActualEndTime": "2026-11-13T15:37:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "5",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Office_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 15,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-302",
+    "OperationsRequestID": "OP-302",
+    "OperationsDefinitionID": "RUTA-OFFICE-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-18T08:00:00Z",
+    "ActualEndTime": "2026-11-18T22:37:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-18T08:00:00Z",
+      "ActualEndTime": "2026-11-18T17:51:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "11",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-18T18:06:00Z",
+      "ActualEndTime": "2026-11-18T22:37:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "5",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Office_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 20,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-303",
+    "OperationsRequestID": "OP-303",
+    "OperationsDefinitionID": "RUTA-OFFICE-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-19T08:00:00Z",
+    "ActualEndTime": "2026-11-19T14:50:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-19T08:00:00Z",
+      "ActualEndTime": "2026-11-19T11:46:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "10",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-19T12:01:00Z",
+      "ActualEndTime": "2026-11-19T14:50:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "6",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Office_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 12,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-304",
+    "OperationsRequestID": "OP-304",
+    "OperationsDefinitionID": "RUTA-OFFICE-PC",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-20T08:00:00Z",
+    "ActualEndTime": "2026-11-20T20:19:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-20T08:00:00Z",
+      "ActualEndTime": "2026-11-20T15:57:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "9",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_2_Energia",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENE-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-20T16:12:00Z",
+      "ActualEndTime": "2026-11-20T20:19:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "5",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Office_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 18,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "OperationsResponse": {
+    "ID": "RSP-OP-401",
+    "OperationsRequestID": "OP-401",
+    "OperationsDefinitionID": "RUTA-WORKSTATION",
+    "ResponseState": "Completed",
+    "ActualStartTime": "2026-11-23T08:00:00Z",
+    "ActualEndTime": "2026-11-23T16:25:00Z",
+    "SegmentResponse": [
+     {
+      "Sequence": 1,
+      "ProcessSegmentID": "Etapa_1_Base",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-ENS-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-23T08:00:00Z",
+      "ActualEndTime": "2026-11-23T12:15:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "15",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     },
+     {
+      "Sequence": 2,
+      "ProcessSegmentID": "Etapa_3_Graficos",
+      "State": "Completed",
+      "EquipmentActual": [
+       {
+        "EquipmentID": "CT-GRA-01"
+       }
+      ],
+      "ActualStartTime": "2026-11-23T12:30:00Z",
+      "ActualEndTime": "2026-11-23T16:25:00Z",
+      "SegmentData": [
+       {
+        "ID": "SetupTimeMin",
+        "Value": {
+         "ValueString": "16",
+         "UnitOfMeasure": "min"
+        }
+       }
+      ]
+     }
+    ],
+    "MaterialProducedActual": [
+     {
+      "MaterialDefinitionID": "Workstation_PC",
+      "MaterialUse": "Produced",
+      "Quantity": {
+       "Value": 5,
+       "UnitOfMeasure": "Pcs"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
