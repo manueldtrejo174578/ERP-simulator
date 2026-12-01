@@ -164,7 +164,7 @@ evidencias como artefacto.
 | `consultas_174578.cypher` | Consultas Cypher para Neo4j Browser |
 | `datos_tiempos_174578.json` | Escenario de prueba y parámetros |
 | `test_agente_tiempos_174578.py` | 17 pruebas unitarias y 3 de integración con Neo4j |
-| `evidencias/` | Reportes de ejecución (local y Neo4j en GitHub Actions) |
+| `evidencias/` | Reporte y JSON de la ejecución local, y `ejecucion_github_actions.md` con la corrida contra Neo4j |
 
 ## 10. Supuestos y limitaciones
 
